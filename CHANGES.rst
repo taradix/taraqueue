@@ -3,6 +3,7 @@ Version 0.7.0
 
 -   Stop registering fixtures as pytest plugins.
 -   Remove all fixtures except memory_queue.
+-   Rename taraqueue.testing.queue to taraqueue.testing.fixtures.
 
 Version 0.6.4
 -------------

@@ -1,4 +1,4 @@
-"""Queue fixtures."""
+"""Fixtures."""
 
 import pytest
 from yarl import URL

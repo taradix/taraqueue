@@ -12,7 +12,7 @@ from yarl import URL
 
 from taraqueue import Queue
 
-pytest_plugins = ["taraqueue.testing.queue"]
+pytest_plugins = ["taraqueue.testing.fixtures"]
 
 
 @pytest.fixture(scope="session")
