@@ -1,11 +1,7 @@
 """Test fixtures."""
 
-import socket
-import subprocess
-import sys
-import time
-
 import pytest
+from moto.server import ThreadedMotoServer
 from pytest_xdocker.compose import ComposeServer, find_compose_files
 from redis import StrictRedis
 from yarl import URL
@@ -76,34 +72,11 @@ def redis_queue(redis_service, env_vars):
 
 @pytest.fixture(scope="session")
 def moto_server():
-    """Start a moto standalone server for AWS service mocking."""
-    # Find a free port
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        s.bind(("127.0.0.1", 0))
-        port = s.getsockname()[1]
-
-    proc = subprocess.Popen(
-        [sys.executable, "-m", "moto.server", "-p", str(port)],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
-
-    # Wait for the server to be ready
-    for _ in range(50):
-        try:
-            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-                s.connect(("127.0.0.1", port))
-                break
-        except OSError:
-            time.sleep(0.1)
-    else:
-        proc.terminate()
-        raise RuntimeError("moto server failed to start")
-
-    yield port
-
-    proc.terminate()
-    proc.wait()
+    """Moto server for AWS service mocking, on a free port."""
+    server = ThreadedMotoServer(ip_address="127.0.0.1", port=0, verbose=False)
+    server.start()
+    yield server.get_host_and_port()[1]
+    server.stop()
 
 
 @pytest.fixture
