@@ -45,10 +45,6 @@ docs = [
     "sphinx-rtd-theme>=3.1.0,<3.2.0",
 ]
 
-[project.entry-points."pytest11"]
-taraqueue-services = "taraqueue.testing.services"
-taraqueue-queue = "taraqueue.testing.queue"
-
 [project.entry-points."taraqueue"]
 memory = "taraqueue.memory:MemoryQueue"
 redis = "taraqueue.redis:RedisQueue"
@@ -115,8 +111,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101", "S106"]
-"taraqueue/testing/*" = ["S106", "S603"]
+"tests/*" = ["S101", "S106", "S603"]
 
 # Pytest options:
 #   https://docs.pytest.org/en/6.2.x/reference.html#ini-options-ref

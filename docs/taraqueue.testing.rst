@@ -12,14 +12,6 @@ taraqueue.testing.queue module
    :show-inheritance:
    :undoc-members:
 
-taraqueue.testing.services module
----------------------------------
-
-.. automodule:: taraqueue.testing.services
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
 Module contents
 ---------------
 

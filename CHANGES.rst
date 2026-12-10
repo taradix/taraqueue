@@ -1,3 +1,11 @@
+Version 0.7.0
+-------------
+
+-   Stop registering the fixtures as pytest plugins. To use ``memory_queue``,
+    add ``pytest_plugins = ["taraqueue.testing.queue"]`` to a conftest.py.
+-   Remove taraqueue.testing.services and the redis_queue, sqs_queue,
+    moto_server and queue fixtures.
+
 Version 0.6.4
 -------------
 
