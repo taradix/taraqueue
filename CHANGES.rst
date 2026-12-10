@@ -1,7 +1,7 @@
 Version 0.7.0
 -------------
 
--   Stop registering fixtures as pytest plugins; load them with pytest_plugins.
+-   Stop registering fixtures as pytest plugins.
 -   Remove all fixtures except memory_queue.
 
 Version 0.6.4
