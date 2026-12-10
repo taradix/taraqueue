@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Index &mdash; taraqueue 0.6.4 documentation</title>
+  <title>Index &mdash; taraqueue 0.7.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=73d9a94e"></script>
+      <script src="_static/documentation_options.js?v=fe7df9b0"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
@@ -140,7 +140,7 @@
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="taraqueue.testing.html#taraqueue.testing.queue.memory_queue">memory_queue() (in module taraqueue.testing.queue)</a>
+      <li><a href="taraqueue.testing.html#taraqueue.testing.fixtures.memory_queue">memory_queue() (in module taraqueue.testing.fixtures)</a>
 </li>
       <li><a href="taraqueue.html#taraqueue.memory.MemoryQueue">MemoryQueue (class in taraqueue.memory)</a>
 </li>
@@ -160,15 +160,9 @@
 </li>
         <li><a href="taraqueue.testing.html#module-taraqueue.testing">taraqueue.testing</a>
 </li>
-        <li><a href="taraqueue.testing.html#module-taraqueue.testing.queue">taraqueue.testing.queue</a>
-</li>
-        <li><a href="taraqueue.testing.html#module-taraqueue.testing.services">taraqueue.testing.services</a>
+        <li><a href="taraqueue.testing.html#module-taraqueue.testing.fixtures">taraqueue.testing.fixtures</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="taraqueue.testing.html#taraqueue.testing.queue.moto_server">moto_server() (in module taraqueue.testing.queue)</a>
-</li>
   </ul></td>
 </tr></table>
 
@@ -197,11 +191,9 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="taraqueue.html#taraqueue.Queue">Queue (class in taraqueue)</a>
 </li>
-      <li><a href="taraqueue.html#taraqueue.memory.MemoryQueue.queue">queue (taraqueue.memory.MemoryQueue attribute)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="taraqueue.testing.html#taraqueue.testing.queue.queue">queue() (in module taraqueue.testing.queue)</a>
+      <li><a href="taraqueue.html#taraqueue.memory.MemoryQueue.queue">queue (taraqueue.memory.MemoryQueue attribute)</a>
 </li>
       <li><a href="taraqueue.html#taraqueue.QueueEmpty">QueueEmpty</a>
 </li>
@@ -221,16 +213,10 @@
         <li><a href="taraqueue.html#taraqueue.sqs.SQSQueue.receive">(taraqueue.sqs.SQSQueue method)</a>
 </li>
       </ul></li>
-      <li><a href="taraqueue.testing.html#taraqueue.testing.services.redis_client">redis_client() (in module taraqueue.testing.services)</a>
-</li>
-      <li><a href="taraqueue.testing.html#taraqueue.testing.queue.redis_queue">redis_queue() (in module taraqueue.testing.queue)</a>
+      <li><a href="taraqueue.html#taraqueue.redis.RedisQueue">RedisQueue (class in taraqueue.redis)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="taraqueue.testing.html#taraqueue.testing.services.redis_service">redis_service() (in module taraqueue.testing.services)</a>
-</li>
-      <li><a href="taraqueue.html#taraqueue.redis.RedisQueue">RedisQueue (class in taraqueue.redis)</a>
-</li>
       <li><a href="taraqueue.html#taraqueue.sqs.SQSQueue.region">region (taraqueue.sqs.SQSQueue attribute)</a>
 </li>
       <li><a href="taraqueue.html#taraqueue.registry.registry_add">registry_add() (in module taraqueue.registry)</a>
@@ -249,12 +235,8 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="taraqueue.html#taraqueue.sqs.SQSQueue.session">session (taraqueue.sqs.SQSQueue attribute)</a>
 </li>
-      <li><a href="taraqueue.testing.html#taraqueue.testing.queue.sqs_queue">sqs_queue() (in module taraqueue.testing.queue)</a>
-</li>
       <li><a href="taraqueue.html#taraqueue.sqs.SQSQueue">SQSQueue (class in taraqueue.sqs)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="taraqueue.html#taraqueue.memory.MemoryQueue.subscribe">subscribe() (taraqueue.memory.MemoryQueue method)</a>
 
       <ul>
@@ -299,6 +281,8 @@
         <li><a href="taraqueue.html#module-taraqueue.registry">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     taraqueue.sqs
 
@@ -306,8 +290,6 @@
         <li><a href="taraqueue.html#module-taraqueue.sqs">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     taraqueue.testing
 
@@ -316,23 +298,12 @@
 </li>
       </ul></li>
       <li>
-    taraqueue.testing.queue
+    taraqueue.testing.fixtures
 
       <ul>
-        <li><a href="taraqueue.testing.html#module-taraqueue.testing.queue">module</a>
+        <li><a href="taraqueue.testing.html#module-taraqueue.testing.fixtures">module</a>
 </li>
       </ul></li>
-      <li>
-    taraqueue.testing.services
-
-      <ul>
-        <li><a href="taraqueue.testing.html#module-taraqueue.testing.services">module</a>
-</li>
-      </ul></li>
-      <li><a href="taraqueue.testing.html#taraqueue.testing.services.taraqueue_env_file">taraqueue_env_file() (in module taraqueue.testing.services)</a>
-</li>
-      <li><a href="taraqueue.testing.html#taraqueue.testing.services.taraqueue_env_vars">taraqueue_env_vars() (in module taraqueue.testing.services)</a>
-</li>
   </ul></td>
 </tr></table>
 
