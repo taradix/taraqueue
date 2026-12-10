@@ -74,19 +74,6 @@ def redis_queue(redis_service, env_vars):
     return Queue.from_url(url)
 
 
-@pytest.fixture
-def sqs_queue(moto_server):
-    """SQS queue fixture backed by moto server."""
-    url = URL.build(
-        scheme="sqs",
-        host="127.0.0.1",
-        port=moto_server,
-        user="testing",
-        password="testing",
-    )
-    return Queue.from_url(url)
-
-
 @pytest.fixture(scope="session")
 def moto_server():
     """Start a moto standalone server for AWS service mocking."""
@@ -117,6 +104,19 @@ def moto_server():
 
     proc.terminate()
     proc.wait()
+
+
+@pytest.fixture
+def sqs_queue(moto_server):
+    """SQS queue fixture backed by moto server."""
+    url = URL.build(
+        scheme="sqs",
+        host="127.0.0.1",
+        port=moto_server,
+        user="testing",
+        password="testing",
+    )
+    return Queue.from_url(url)
 
 
 @pytest.fixture(
