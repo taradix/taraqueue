@@ -1,17 +1,14 @@
 TaraQueue
 =========
 
-Python queue abstraction layer.
-
-.. image:: https://img.shields.io/badge/license-MIT-blue.svg
-   :target: https://github.com/taradix/taraqueue/blob/master/LICENSE
-   :alt: License
+.. image:: https://github.com/taradix/taraqueue/actions/workflows/test.yml/badge.svg
+   :target: https://github.com/taradix/taraqueue/actions/workflows/test.yml
+   :alt: Test
 .. image:: https://img.shields.io/pypi/v/taraqueue.svg
-   :target: https://pypi.python.org/pypi/taraqueue/
+   :target: https://pypi.org/project/taraqueue/
    :alt: PyPI
-.. image:: https://img.shields.io/github/issues-raw/taradix/taraqueue.svg
-   :target: https://github.com/taradix/taraqueue/issues
-   :alt: Issues
+
+Python queue library.
 
 Requirements
 ------------
@@ -33,7 +30,7 @@ Resources
 ---------
 
 - `Documentation <https://taradix.github.io/taraqueue/>`_
-- `Release Notes <http://github.com/taradix/taraqueue/blob/master/CHANGES.rst>`_
-- `Issue Tracker <http://github.com/taradix/taraqueue/issues>`_
-- `Source Code <http://github.com/taradix/taraqueue/>`_
-- `PyPi <https://pypi.org/project/taraqueue/>`_
+- `Release Notes <https://github.com/taradix/taraqueue/blob/main/CHANGES.rst>`_
+- `Issue Tracker <https://github.com/taradix/taraqueue/issues>`_
+- `Source Code <https://github.com/taradix/taraqueue/>`_
+- `PyPI <https://pypi.org/project/taraqueue/>`_
