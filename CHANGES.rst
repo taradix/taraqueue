@@ -1,3 +1,8 @@
+Version 0.7.1
+-------------
+
+-   Register memory_queue as a pytest plugin.
+
 Version 0.7.0
 -------------
 
