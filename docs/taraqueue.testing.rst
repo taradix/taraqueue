@@ -4,18 +4,10 @@ taraqueue.testing package
 Submodules
 ----------
 
-taraqueue.testing.queue module
-------------------------------
-
-.. automodule:: taraqueue.testing.queue
-   :members:
-   :show-inheritance:
-   :undoc-members:
-
-taraqueue.testing.services module
+taraqueue.testing.fixtures module
 ---------------------------------
 
-.. automodule:: taraqueue.testing.services
+.. automodule:: taraqueue.testing.fixtures
    :members:
    :show-inheritance:
    :undoc-members:
