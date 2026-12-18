@@ -2551,7 +2551,15 @@ dependencies = [
 
 [package.optional-dependencies]
 check = [
+    { name = "aiobotocore" },
+    { name = "coverage" },
     { name = "deptry" },
+    { name = "moto", extra = ["server"] },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "pytest-unique" },
+    { name = "pytest-xdocker" },
+    { name = "redis" },
     { name = "ruff" },
 ]
 docs = [
@@ -2579,15 +2587,23 @@ test = [
 
 [package.metadata]
 requires-dist = [
+    { name = "aiobotocore", marker = "extra == 'check'", specifier = ">=2.21.0" },
     { name = "aiobotocore", marker = "extra == 'sqs'", specifier = ">=2.21.0" },
     { name = "aiobotocore", marker = "extra == 'test'", specifier = ">=2.21.0" },
+    { name = "coverage", marker = "extra == 'check'", specifier = ">=7.2.3,<8.0.0" },
     { name = "coverage", marker = "extra == 'test'", specifier = ">=7.2.3,<8.0.0" },
     { name = "deptry", marker = "extra == 'check'", specifier = ">=0.25.1,<1.0.0" },
+    { name = "moto", extras = ["server", "sns", "sqs"], marker = "extra == 'check'", specifier = ">=5.1.0" },
     { name = "moto", extras = ["server", "sns", "sqs"], marker = "extra == 'test'", specifier = ">=5.1.0" },
+    { name = "pytest", marker = "extra == 'check'", specifier = ">=9.0.0,<10.0.0" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=9.0.0,<10.0.0" },
+    { name = "pytest-asyncio", marker = "extra == 'check'", specifier = ">=1.0.0,<2.0.0" },
     { name = "pytest-asyncio", marker = "extra == 'test'", specifier = ">=1.0.0,<2.0.0" },
+    { name = "pytest-unique", marker = "extra == 'check'", specifier = ">=0.1.8,<1.0.0" },
     { name = "pytest-unique", marker = "extra == 'test'", specifier = ">=0.1.8,<1.0.0" },
+    { name = "pytest-xdocker", marker = "extra == 'check'", specifier = ">=0.5.1,<1.0.0" },
     { name = "pytest-xdocker", marker = "extra == 'test'", specifier = ">=0.5.1,<1.0.0" },
+    { name = "redis", marker = "extra == 'check'", specifier = ">=7.4.0" },
     { name = "redis", marker = "extra == 'redis'", specifier = ">=7.4.0" },
     { name = "redis", marker = "extra == 'test'", specifier = ">=7.4.0" },
     { name = "ruff", marker = "extra == 'check'", specifier = ">=0.15.0,<1.0.0" },
