@@ -37,6 +37,7 @@ test = [
 
 check = [
     "deptry>=0.25.1,<1.0.0",
+    "import-linter>=2.18,<3.0.0",
     "ruff>=0.15.0,<1.0.0",
     "taraqueue[test]",
 ]
@@ -69,6 +70,15 @@ tag_regex = "^v(?P<version>\\d+\\.\\d+\\.\\d+)$"
 [tool.deptry]
 exclude = ['\.venv']
 ignore = ["DEP002"]
+
+[tool.importlinter]
+root_package = "taraqueue"
+
+[[tool.importlinter.contracts]]
+name = "Production code doesn't import taraqueue.testing"
+type = "forbidden"
+source_modules = ["taraqueue"]
+forbidden_modules = ["taraqueue.testing"]
 
 [tool.ruff]
 target-version = "py312"
