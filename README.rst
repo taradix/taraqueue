@@ -31,6 +31,7 @@ Resources
 
 - `Documentation <https://taradix.github.io/taraqueue/>`_
 - `Release Notes <https://github.com/taradix/taraqueue/blob/main/CHANGES.rst>`_
+- `Contributing <https://github.com/taradix/.github/blob/main/docs/CONTRIBUTING.md>`_
 - `Issue Tracker <https://github.com/taradix/taraqueue/issues>`_
 - `Source Code <https://github.com/taradix/taraqueue/>`_
 - `PyPI <https://pypi.org/project/taraqueue/>`_
