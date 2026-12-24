@@ -6,7 +6,7 @@ import json
 import uuid
 from dataclasses import dataclass, field
 from time import time
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from yarl import URL
 
@@ -20,14 +20,14 @@ if TYPE_CHECKING:
 class SQSQueue(Queue):
     """Queue backed by Amazon SNS (publish) and SQS (subscribe/receive)."""
 
-    session: object = field(repr=False)
+    session: Any = field(repr=False)
     region: str = "us-east-1"
     endpoint_url: str | None = None
     _subscriptions: dict[str, _Subscription] = field(default_factory=dict, repr=False)
     _aiobotocore: ModuleType | None = field(default=None, repr=False)
 
     @classmethod
-    def from_url(cls, url: URL | str) -> SQSQueue:
+    def from_url(cls, url: URL | str, registry=None) -> SQSQueue:
         """Create an SQSQueue from a URL."""
         import aiobotocore.session
 

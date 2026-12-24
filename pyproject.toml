@@ -38,6 +38,7 @@ test = [
 check = [
     "deptry>=0.25.1,<1.0.0",
     "import-linter>=2.18,<3.0.0",
+    "mypy>=2.5.0,<3.0.0",
     "ruff>=0.15.0,<1.0.0",
     "taraqueue[test]",
 ]
@@ -165,3 +166,10 @@ parallel = true
 source = [
     "taraqueue",
 ]
+
+[tool.mypy]
+files = ["taraqueue", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["aiobotocore.*", "pytest_xdocker.*"]
+ignore_missing_imports = true
