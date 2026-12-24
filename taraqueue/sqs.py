@@ -6,7 +6,7 @@ import json
 import uuid
 from dataclasses import dataclass, field
 from time import time
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from yarl import URL
 
@@ -15,12 +15,14 @@ from taraqueue import Queue, QueueEmpty
 if TYPE_CHECKING:
     from types import ModuleType
 
+    from aiobotocore.session import AioSession
+
 
 @dataclass
 class SQSQueue(Queue):
     """Queue backed by Amazon SNS (publish) and SQS (subscribe/receive)."""
 
-    session: Any = field(repr=False)
+    session: AioSession = field(repr=False)
     region: str = "us-east-1"
     endpoint_url: str | None = None
     _subscriptions: dict[str, _Subscription] = field(default_factory=dict, repr=False)
@@ -50,24 +52,23 @@ class SQSQueue(Queue):
             endpoint_url=endpoint_url,
         )
 
-    def _create_client(self, service: str):
-        return self.session.create_client(
-            service,
-            region_name=self.region,
-            endpoint_url=self.endpoint_url,
-        )
+    def _sns(self):
+        return self.session.create_client("sns", region_name=self.region, endpoint_url=self.endpoint_url)
+
+    def _sqs(self):
+        return self.session.create_client("sqs", region_name=self.region, endpoint_url=self.endpoint_url)
 
     async def subscribe(self, topic: str) -> None:
         """See `Queue.subscribe`."""
         if topic in self._subscriptions:
             return
 
-        async with self._create_client("sns") as sns:
+        async with self._sns() as sns:
             resp = await sns.create_topic(Name=topic)
             topic_arn = resp["TopicArn"]
 
         queue_name = f"taraqueue-{topic}-{uuid.uuid4().hex[:8]}"
-        async with self._create_client("sqs") as sqs:
+        async with self._sqs() as sqs:
             resp = await sqs.create_queue(QueueName=queue_name)
             queue_url = resp["QueueUrl"]
             attrs = await sqs.get_queue_attributes(QueueUrl=queue_url, AttributeNames=["QueueArn"])
@@ -86,7 +87,7 @@ class SQSQueue(Queue):
             })
             await sqs.set_queue_attributes(QueueUrl=queue_url, Attributes={"Policy": policy})
 
-        async with self._create_client("sns") as sns:
+        async with self._sns() as sns:
             resp = await sns.subscribe(
                 TopicArn=topic_arn,
                 Protocol="sqs",
@@ -113,10 +114,10 @@ class SQSQueue(Queue):
         if sub is None:
             return
 
-        async with self._create_client("sns") as sns:
+        async with self._sns() as sns:
             await sns.unsubscribe(SubscriptionArn=sub.subscription_arn)
 
-        async with self._create_client("sqs") as sqs:
+        async with self._sqs() as sqs:
             await sqs.delete_queue(QueueUrl=sub.queue_url)
 
     async def receive(self, timeout=None) -> str:
@@ -129,7 +130,7 @@ class SQSQueue(Queue):
 
         while True:
             for sub in list(self._subscriptions.values()):
-                async with self._create_client("sqs") as sqs:
+                async with self._sqs() as sqs:
                     resp = await sqs.receive_message(
                         QueueUrl=sub.queue_url,
                         MaxNumberOfMessages=1,
@@ -138,7 +139,7 @@ class SQSQueue(Queue):
                 messages = resp.get("Messages", [])
                 if messages:
                     msg = messages[0]
-                    async with self._create_client("sqs") as sqs:
+                    async with self._sqs() as sqs:
                         await sqs.delete_message(
                             QueueUrl=sub.queue_url,
                             ReceiptHandle=msg["ReceiptHandle"],
@@ -150,7 +151,7 @@ class SQSQueue(Queue):
 
     async def publish(self, topic: str, message: str) -> None:
         """See `Queue.publish`."""
-        async with self._create_client("sns") as sns:
+        async with self._sns() as sns:
             resp = await sns.create_topic(Name=topic)
             topic_arn = resp["TopicArn"]
             await sns.publish(TopicArn=topic_arn, Message=message)

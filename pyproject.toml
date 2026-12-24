@@ -41,6 +41,7 @@ check = [
     "mypy>=2.5.0,<3.0.0",
     "ruff>=0.15.0,<1.0.0",
     "taraqueue[test]",
+    "types-aiobotocore[sns,sqs]>=3.10.0",
 ]
 
 docs = [
@@ -171,5 +172,5 @@ source = [
 files = ["taraqueue", "tests"]
 
 [[tool.mypy.overrides]]
-module = ["aiobotocore.*", "pytest_xdocker.*"]
+module = ["pytest_xdocker.*"]
 ignore_missing_imports = true
