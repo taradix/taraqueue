@@ -1,3 +1,8 @@
+Version 0.7.3
+-------------
+
+-   Ship type hints with a py.typed marker.
+
 Version 0.7.2
 -------------
 
