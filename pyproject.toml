@@ -32,7 +32,7 @@ test = [
     "pytest>=9.0.0,<10.0.0",
     "pytest-asyncio>=1.0.0,<2.0.0",
     "pytest-unique>=0.1.8,<1.0.0",
-    "pytest-xdocker>=0.5.1,<1.0.0",
+    "pytest-xdocker>=0.6.3,<1.0.0",
 ]
 
 check = [
@@ -171,6 +171,3 @@ source = [
 [tool.mypy]
 files = ["taraqueue", "tests"]
 
-[[tool.mypy.overrides]]
-module = ["pytest_xdocker.*"]
-ignore_missing_imports = true
