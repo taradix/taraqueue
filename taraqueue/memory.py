@@ -20,7 +20,7 @@ class MemoryQueue(Queue):
     queue: asyncio.Queue[str] = field(default_factory=asyncio.Queue)
 
     @classmethod
-    def from_url(cls, url: URL) -> MemoryQueue:
+    def from_url(cls, url: URL | str, registry=None) -> MemoryQueue:
         return cls()
 
     async def subscribe(self, topic: str) -> None:

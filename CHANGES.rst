@@ -1,3 +1,9 @@
+Version 0.7.2
+-------------
+
+-   Type check with mypy.
+-   Default redis URLs without a host or port to localhost:6379.
+
 Version 0.7.1
 -------------
 

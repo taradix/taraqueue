@@ -44,9 +44,9 @@ class RedisQueue(Queue):
         return cls(client, pubsub)
 
     @classmethod
-    def from_url(cls, url: URL | str) -> RedisQueue:
+    def from_url(cls, url: URL | str, registry=None) -> RedisQueue:
         url = URL(url)
-        return cls.from_host(url.host, url.port, password=url.password)
+        return cls.from_host(url.host or "localhost", url.port or 6379, password=url.password)
 
     async def subscribe(self, topic: str) -> None:
         """See `Queue.subscribe`."""
