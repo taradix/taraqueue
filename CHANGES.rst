@@ -1,7 +1,7 @@
 Version 1.0.0
 -------------
 
--   Declare the API stable, so only major releases break it.
+-   First stable release.
 
 Version 0.7.3
 -------------
