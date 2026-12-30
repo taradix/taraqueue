@@ -3,7 +3,6 @@
 import pytest
 from moto.server import ThreadedMotoServer
 from pytest_xdocker.compose import ComposeServer, find_compose_files
-from redis import StrictRedis
 from yarl import URL
 
 from taraqueue import Queue
@@ -42,18 +41,6 @@ def redis_service(process, env_file, request):
     )
     with server.run("redis") as service:
         yield service
-
-
-@pytest.fixture(scope="session")
-def redis_client(redis_service, env_vars):
-    """Redis client to the service fixture."""
-    return StrictRedis(
-        host=redis_service.ip,
-        port=6379,
-        decode_responses=True,
-        db=0,
-        password=env_vars["REDIS_PASSWORD"],
-    )
 
 
 @pytest.fixture
